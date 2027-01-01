@@ -437,7 +437,7 @@
     {
       "name": "local: CORS warning listed",
       "ok": true,
-      "detail": "1 stylesheet(s) could not be read because of cross-origin (CORS) restrictions — they were skipped (http://127.0.0.1:5888"
+      "detail": "1 stylesheet(s) could not be read because of cross-origin (CORS) restrictions — they were skipped (http://127.0.0.1:3322"
     },
     {
       "name": "local: compare pane visible",
@@ -662,7 +662,7 @@
     {
       "name": "local: overlay keeps original names (#7c3aed group)",
       "ok": true,
-      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:58885"
+      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:33223"
     },
     {
       "name": "local: overlay token rows rendered",
@@ -672,7 +672,7 @@
     {
       "name": "local: overlay reports CORS-blocked sheet",
       "ok": true,
-      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:58885/cross.css). Computed styles were used a"
+      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:33223/cross.css). Computed styles were used a"
     },
     {
       "name": "local: overlay Copy CSS vars → clipboard",
@@ -707,7 +707,7 @@
     {
       "name": "local: overlay has no external requests",
       "ok": true,
-      "detail": "['http://127.0.0.1:58885/cross.css']"
+      "detail": "['http://127.0.0.1:33223/cross.css']"
     },
     {
       "name": "local: target page console errors 0",
