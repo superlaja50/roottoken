@@ -1,0 +1,4 @@
+/* Served from a second port during E2E to simulate a cross-origin stylesheet blocked by CORS. */
+:root {
+  --remote-only: #123456;
+}

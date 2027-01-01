@@ -1,0 +1,793 @@
+{
+  "passed": 154,
+  "failed": 3,
+  "total": 157,
+  "live": false,
+  "results": [
+    {
+      "name": "zip exists",
+      "ok": true,
+      "detail": "/workspace/side-hustle/roottoken/dist/roottoken-mv3.zip"
+    },
+    {
+      "name": "zip size > 20KB",
+      "ok": true,
+      "detail": "31339"
+    },
+    {
+      "name": "zip entry count == 9",
+      "ok": true,
+      "detail": "['collect.js', 'collector.js', 'core.js', 'icons/icon128.png', 'icons/icon16.png', 'icons/icon48.png', 'manifest.json', 'popup.html', 'popup.js']"
+    },
+    {
+      "name": "zip has manifest.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has popup.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has popup.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has core.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has collect.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has collector.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has icons/icon16.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has icons/icon48.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zip has icons/icon128.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest_version == 3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "permissions == [activeTab, scripting]",
+      "ok": true,
+      "detail": "['activeTab', 'scripting']"
+    },
+    {
+      "name": "no host_permissions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no background worker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no content_scripts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "popup declared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extension name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "icon16.png is 16x16 PNG",
+      "ok": true,
+      "detail": "(16, 16)"
+    },
+    {
+      "name": "icon48.png is 48x48 PNG",
+      "ok": true,
+      "detail": "(48, 48)"
+    },
+    {
+      "name": "icon128.png is 128x128 PNG",
+      "ok": true,
+      "detail": "(128, 128)"
+    },
+    {
+      "name": "popup.js: no network/remote code",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "core.js: no network/remote code",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "collect.js: no network/remote code",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "collector.js: no network/remote code",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "popup.html: no network/remote code",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local: HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "local: title",
+      "ok": true,
+      "detail": "RootToken — CSS Variable & Role Extractor (free, 100% local)"
+    },
+    {
+      "name": "local: meta description",
+      "ok": true,
+      "detail": "266"
+    },
+    {
+      "name": "local: canonical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: default dark theme",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: default tokens 56",
+      "ok": true,
+      "detail": "56"
+    },
+    {
+      "name": "local: default collisions 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local: default scopes 3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "local: 56 token rows",
+      "ok": true,
+      "detail": "56"
+    },
+    {
+      "name": "local: first token keeps name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: collision badge 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local: collision rows highlighted",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "local: token row shows value + role + scope",
+      "ok": true,
+      "detail": "--color-brandCOLOR\n#3b82f6\naccent\nbackground\n:root"
+    },
+    {
+      "name": "local: desktop 1280 overflow 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "local: filter 'brand' → 4 rows (brand + hover across 3 scopes)",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local: filter count note",
+      "ok": true,
+      "detail": "4 of 56 tokens"
+    },
+    {
+      "name": "local: filter cleared → 56 rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: editorial tokens 40",
+      "ok": true,
+      "detail": "40"
+    },
+    {
+      "name": "local: editorial collisions 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local: editorial scopes 2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "local: editorial chip active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: textarea holds preset CSS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: editorial note names sample",
+      "ok": true,
+      "detail": "Loaded sample: Editorial Blog — Serif type scale, warm paper, amber accent shared by links and pull-quotes."
+    },
+    {
+      "name": "local: desktop overflow 0 after preset",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "local: collisions pane visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: 4 collision cards",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local: amber #b45309 collision present",
+      "ok": true,
+      "detail": "['#14110e', '#b45309', '#f59e0b', '#faf7f2']"
+    },
+    {
+      "name": "local: #b45309 spans accent/border/text",
+      "ok": true,
+      "detail": "#b45309\naccent\nbackground\nborder\ntext\n3 tokens · 4 roles\n--color-accent\naccent\nbackground\n:root\n--link-underline\ntext\n:r"
+    },
+    {
+      "name": "local: collision lists original names",
+      "ok": true,
+      "detail": "#b45309\naccent\nbackground\nborder\ntext\n3 tokens · 4 roles\n--color-accent\naccent\nbackground\n:root\n--link-underline\ntext\n:root\n--border-quote\nborder\n:root"
+    },
+    {
+      "name": "local: export pane visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: css export has :root block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: css export keeps dark scope",
+      "ok": true,
+      "detail": "\"] {\n  --ink: #f5f1ea;\n  --ink-soft: #b8afa2;\n  --paper: #14110e;\n  --paper-2: #1f1a15;\n  --rule-hairline: #2e2720;\n  --color-accent: #f59e0b;\n  --link-underline: #f59e0b;\n  --border-quote: #f59e0b;\n}"
+    },
+    {
+      "name": "local: css export keeps names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: copy CSS vars → clipboard",
+      "ok": true,
+      "detail": "/* RootToken export — CSS Custom Properties (names, values and scopes preserved)"
+    },
+    {
+      "name": "local: copy status text",
+      "ok": true,
+      "detail": "Copied to clipboard ✓"
+    },
+    {
+      "name": "local: download filenames roottoken-variables.css",
+      "ok": true,
+      "detail": "roottoken-variables.css"
+    },
+    {
+      "name": "local: downloaded CSS content matches",
+      "ok": true,
+      "detail": "/* RootToken export — CSS Custom Properties (names, values and scopes preserved)"
+    },
+    {
+      "name": "local: tailwind export has @theme",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: tailwind maps color namespace",
+      "ok": true,
+      "detail": "@theme {\n  /* Colors */\n  --color-ink: #1c1917;\n  --color-ink-soft: #57534e;\n  --color-paper: #faf7f2;\n  --color-paper-2: #f1ebe2;\n  --color-rule-hairline: #e7e0d5;\n  --color-accent: #b45309;\n  --colo"
+    },
+    {
+      "name": "local: tailwind maps spacing namespace",
+      "ok": true,
+      "detail": "@theme {\n  /* Colors */\n  --color-ink: #1c1917;\n  --color-ink-soft: #57534e;\n  --color-paper: #faf7f2;\n  --color-paper-2: #f1ebe2;\n  --color-rule-hairline: #e7e0d5;\n  --color-accent: #b45309;\n  --colo"
+    },
+    {
+      "name": "local: tailwind keeps dark override outside @theme",
+      "ok": true,
+      "detail": "-soft: #b8afa2;\n  --color-paper: #14110e;\n  --color-paper-2: #1f1a15;\n  --color-rule-hairline: #2e2720;\n  --color-accent: #f59e0b;\n  --color-link-underline: #f59e0b;\n  --color-border-quote: #f59e0b;\n}"
+    },
+    {
+      "name": "local: copy @theme → clipboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: json parses + has $description",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: json color token $type/$value",
+      "ok": true,
+      "detail": "{'$type': 'color', '$value': '#b45309', '$description': 'CSS var --color-accent · roles: accent, background · scope: :root', '$extensions': {'com.roottoken': {'cssVariable': '--color-accent', 'selector': ':root', 'scope': ':root', 'media': [], 'category': 'color', 'resolved': '#b45309', 'roles': ['a"
+    },
+    {
+      "name": "local: json keeps CSS variable name",
+      "ok": true,
+      "detail": "--color-accent"
+    },
+    {
+      "name": "local: json marks role collision",
+      "ok": true,
+      "detail": "(['accent', 'background'], ['--link-underline', '--border-quote'])"
+    },
+    {
+      "name": "local: json keeps per-token roles for shared colour",
+      "ok": true,
+      "detail": "['border']"
+    },
+    {
+      "name": "local: json roleCollisions list",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local: json scopedTokens has dark theme",
+      "ok": true,
+      "detail": "['[data-theme=\"dark\"]']"
+    },
+    {
+      "name": "local: json download filename",
+      "ok": true,
+      "detail": "roottoken-design-tokens.json"
+    },
+    {
+      "name": "local: saas restored 56/4/3",
+      "ok": true,
+      "detail": "('56', '4', '3')"
+    },
+    {
+      "name": "local: saas #3b82f6 collision card",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "local: #3b82f6 collision keeps names + roles",
+      "ok": true,
+      "detail": "#3b82f6\naccent\nbackground\nborder\ntext\n3 tokens · 4 roles\n--color-brand\naccent\nbackground\n:root\n--border-focus\nborder\n:root\n--text-link\ntext\n:root"
+    },
+    {
+      "name": "local: live scan note mentions readable stylesheet",
+      "ok": true,
+      "detail": "Scanned 1 readable stylesheet(s) and 60 computed custom properties on this page → 83 tokens."
+    },
+    {
+      "name": "local: live scan extracts own tokens (>=80)",
+      "ok": true,
+      "detail": "83"
+    },
+    {
+      "name": "local: live scan finds collisions",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "local: live-scan token list shows own --color-accent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: CORS-blocked sheet reported in note",
+      "ok": true,
+      "detail": "Scanned 1 readable stylesheet(s) and 61 computed custom properties on this page → 84 tokens. 1 stylesheet(s) blocked by CORS were skipped; computed styles were used as a fallback."
+    },
+    {
+      "name": "local: CORS fallback still extracts tokens",
+      "ok": true,
+      "detail": "84"
+    },
+    {
+      "name": "local: CORS warning listed",
+      "ok": true,
+      "detail": "1 stylesheet(s) could not be read because of cross-origin (CORS) restrictions — they were skipped (http://127.0.0.1:5707"
+    },
+    {
+      "name": "local: compare pane visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: diff added 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "local: diff removed 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "local: diff changed 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "local: diff unchanged 2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "local: 3 diff rows",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "local: diff shows before→after for --a",
+      "ok": true,
+      "detail": "~\n--a:root\n#fff → #000\n+\n--d:root\n2rem\n−\n--c:root\nred"
+    },
+    {
+      "name": "local: diff shows added --d + removed --c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: diff clear resets counts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: back to extract restores result panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: theme toggle → light",
+      "ok": true,
+      "detail": "('rgb(6, 10, 18)', 'rgb(246, 248, 252)')"
+    },
+    {
+      "name": "local: theme toggle → dark again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: bookmarklet href is javascript: URI",
+      "ok": true,
+      "detail": "56713"
+    },
+    {
+      "name": "local: bookmarklet code textarea decodes URI",
+      "ok": true,
+      "detail": "41261"
+    },
+    {
+      "name": "local: bookmarklet meta mentions size",
+      "ok": true,
+      "detail": "Built and embedded · 41,261 characters of JavaScript · 56,713-character bookmark URL · works offline"
+    },
+    {
+      "name": "local: bookmarklet link draggable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: copy bookmarklet code → clipboard",
+      "ok": true,
+      "detail": "41261"
+    },
+    {
+      "name": "local: CSP fallback instructions mention DevTools",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: extension download link",
+      "ok": true,
+      "detail": "dist/roottoken-mv3.zip"
+    },
+    {
+      "name": "local: extension zip served 200 + PK zip",
+      "ok": true,
+      "detail": "(200, 31339)"
+    },
+    {
+      "name": "local: pricing honest (no checkout link)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: no fake payhip/checkout anchors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: console errors 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local: failed responses 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local: zero external requests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local mobile: HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "local mobile: horizontal overflow 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "local mobile: hero h1 visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local mobile: stats 56/4/3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local mobile: token rows rendered",
+      "ok": true,
+      "detail": "56"
+    },
+    {
+      "name": "local mobile: no element wider than viewport",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local mobile: collisions tab works",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "local mobile: overflow 0 on collisions",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "local mobile: export tab works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local mobile: overflow 0 on export",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "local mobile: preset tap → ecommerce 47 tokens",
+      "ok": true,
+      "detail": "47"
+    },
+    {
+      "name": "local mobile: console errors 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local mobile: failed responses 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local mobile: zero external requests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local: bookmarklet URI present on page",
+      "ok": true,
+      "detail": "56713"
+    },
+    {
+      "name": "local: overlay opens on page via real bookmarklet click",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: overlay shows token/collision/scope stats",
+      "ok": true,
+      "detail": "['19', '3', '2']"
+    },
+    {
+      "name": "local: overlay panel is on-screen",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "local: overlay lists collisions with hex",
+      "ok": true,
+      "detail": "(3, '#7c3aed')"
+    },
+    {
+      "name": "local: overlay keeps original names (#7c3aed group)",
+      "ok": true,
+      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:57077"
+    },
+    {
+      "name": "local: overlay token rows rendered",
+      "ok": true,
+      "detail": "19"
+    },
+    {
+      "name": "local: overlay reports CORS-blocked sheet",
+      "ok": true,
+      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:57077/cross.css). Computed styles were used a"
+    },
+    {
+      "name": "local: overlay Copy CSS vars → clipboard",
+      "ok": true,
+      "detail": "/* RootToken export — CSS Custom Properties (names, values and scopes preserved)"
+    },
+    {
+      "name": "local: overlay status confirms copy",
+      "ok": true,
+      "detail": "CSS variables copied ✓"
+    },
+    {
+      "name": "local: overlay Copy JSON → valid DTCG JSON",
+      "ok": true,
+      "detail": "{\n  \"$description\": \"W3C Design Tokens (DTCG) export by RootToken. Original CSS "
+    },
+    {
+      "name": "local: Esc closes overlay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: second bookmarklet click reopens overlay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: close button closes overlay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local: overlay has no external requests",
+      "ok": true,
+      "detail": "['http://127.0.0.1:57077/cross.css']"
+    },
+    {
+      "name": "local: target page console errors 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "local: strict CSP blocks javascript: bookmarklet cleanly",
+      "ok": true,
+      "detail": "(True, [\"Running the JavaScript URL violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attribu"
+    },
+    {
+      "name": "local: CSP page itself unharmed",
+      "ok": true,
+      "detail": "Acme Analytics — RootToken bookmarklet test page"
+    },
+    {
+      "name": "popup: page title from tab",
+      "ok": true,
+      "detail": "Stubbed Tab"
+    },
+    {
+      "name": "popup: stats tokens 5 / collisions 1 / scopes 2",
+      "ok": false,
+      "detail": "('5', '2', '2')"
+    },
+    {
+      "name": "popup: collision badge 1",
+      "ok": false,
+      "detail": "2"
+    },
+    {
+      "name": "popup: CORS warning listed",
+      "ok": true,
+      "detail": "1 stylesheet(s) could not be read because of cross-origin (CORS) restrictions — they were skipped (https://cdn.example.c"
+    },
+    {
+      "name": "popup: 5 token rows",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "popup: collision token highlighted",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "popup: filter works",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "popup: collisions tab lists #3b82f6 group",
+      "ok": true,
+      "detail": "#3b82f6\nACCENT\nBACKGROUND\nBORDER\nTEXT\n--color-brand · accent, background · :root\n--border-focus · border · :root\n--text-link · text · :root\n"
+    },
+    {
+      "name": "popup: export CSS variables",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "popup: copy → clipboard",
+      "ok": true,
+      "detail": "/* RootToken export — CSS Custom Properties (names, values a"
+    },
+    {
+      "name": "popup: export Tailwind @theme",
+      "ok": true,
+      "detail": "/* RootToken — Tailwind CSS v4 theme (generated from default-scope tokens) */\n@theme {\n  /* Colors */\n  --color-brand: #3b82f6;\n  --color-border-focus: #3b82f6;"
+    },
+    {
+      "name": "popup: export Design Tokens JSON",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "popup: no page errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Analytics — RootToken bookmarklet test page</title>
+  <style>
+    :root {
+      --brand: #7c3aed;
+      --link-color: #7c3aed;
+      --focus-ring: #7c3aed;
+      --color-bg: #ffffff;
+      --color-text: #111827;
+      --color-muted: #6b7280;
+      --color-border: #e5e7eb;
+      --space-4: 1rem;
+      --space-8: 2rem;
+      --radius-md: 10px;
+      --font-sans: system-ui, sans-serif;
+      --font-size-lg: 1.25rem;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="dark"] {
+      --color-bg: #0b1120;
+      --color-text: #e5e7eb;
+      --brand: #a78bfa;
+      --link-color: #a78bfa;
+      --focus-ring: #a78bfa;
+    }
+    body { margin: 0; font-family: var(--font-sans); color: var(--color-text); background: var(--color-bg); }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 2rem; margin: 0 0 var(--space-4); }
+    p { color: var(--color-muted); font-size: var(--font-size-lg); }
+    a { color: var(--link-color); }
+    a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .card { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-sm); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Acme Analytics</h1>
+    <p>A plain demo page that knows nothing about RootToken. Click the RootToken bookmarklet here to extract its tokens.</p>
+    <div class="card">
+      <p>This page has <a href="#">a link</a> and a card, both styled from <code>:root</code> custom properties.</p>
+    </div>
+  </main>
+</body>
+</html>

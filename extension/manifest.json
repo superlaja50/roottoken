@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "RootToken — CSS Variable & Role Extractor",
+  "short_name": "RootToken",
+  "version": "1.0.0",
+  "description": "Extract :root CSS variables with names, theme scopes and text/background/border role collisions. Export CSS Variables, Tailwind v4 @theme or W3C Design Tokens JSON. 100% local.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "RootToken — extract CSS tokens from this page",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://superlaja50.github.io/roottoken/"
+}

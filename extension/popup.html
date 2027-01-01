@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RootToken</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #0f172a;
+      --surface2: #111c30;
+      --border: #1e293b;
+      --border2: #334155;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --faint: #64748b;
+      --accent: #3b82f6;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      width: 400px;
+      max-height: 600px;
+      background: var(--bg);
+      color: var(--text);
+      font: 12.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .mark { width: 18px; height: 18px; border-radius: 6px; background: conic-gradient(#3b82f6 0 33%, #f59e0b 0 66%, #10b981 0); flex: none; }
+    header b { font-size: 13.5px; letter-spacing: -.01em; }
+    .sub { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+    .icon-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; width: 26px; height: 26px; cursor: pointer; flex: none; }
+    .icon-btn:hover { background: #16233a; }
+    .status { padding: 14px 12px; color: var(--muted); font-size: 12px; }
+    .status.error { color: #fca5a5; background: rgba(220, 38, 38, .08); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px 0; }
+    .stat { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; min-width: 0; }
+    .stat b { display: block; font-size: 17px; line-height: 1.1; }
+    .stat.hot b { color: var(--warn); }
+    .stat span { font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+    .warnings { margin: 8px 12px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .warnings li { font-size: 10.5px; color: var(--warn); background: rgba(251, 191, 36, .08); border: 1px solid rgba(251, 191, 36, .28); border-radius: 6px; padding: 5px 7px; overflow-wrap: anywhere; }
+    .tabs { display: flex; gap: 4px; padding: 4px; margin: 10px 12px 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; }
+    .tabs button {
+      flex: 1; font: inherit; font-weight: 600; font-size: 11.5px; color: var(--muted);
+      background: transparent; border: 0; border-radius: 5px; padding: 6px 4px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+    }
+    .tabs button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(2, 6, 23, .5); }
+    .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; font-size: 10px; background: var(--border2); color: var(--muted); }
+    .badge.hot { background: rgba(251, 191, 36, .2); color: var(--warn); }
+    main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    section { padding: 10px 12px 12px; overflow: auto; flex: 1; min-height: 0; }
+    #tokens { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 300px; }
+    .trow { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-bottom: 1px solid #16233a; font-family: var(--mono); font-size: 10.5px; min-width: 0; }
+    .trow:last-child { border-bottom: 0; }
+    .trow.coll { box-shadow: inset 2px 0 0 var(--warn); }
+    .sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .22); flex: none; }
+    .trow .nm { color: #93c5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48%; }
+    .trow .vl { color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .trow .rl { color: var(--warn); font-size: 9.5px; text-transform: uppercase; flex: none; }
+    input#filter { width: 100%; margin-bottom: 8px; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 6px 8px; font: 11.5px inherit; }
+    .col { border: 1px solid rgba(251, 191, 36, .32); background: rgba(251, 191, 36, .05); border-radius: 8px; padding: 7px 9px; margin-bottom: 7px; }
+    .col-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+    .role { font-family: var(--mono); font-size: 9.5px; padding: 1px 5px; border-radius: 999px; border: 1px solid var(--border2); background: var(--surface2); color: #bfdbfe; text-transform: uppercase; }
+    .role.text { color: #93c5fd; } .role.background { color: #86efac; } .role.border { color: #fcd34d; }
+    .role.accent { color: #f0abfc; } .role.icon { color: #a5f3fc; } .role.status { color: #fda4af; }
+    .col-tokens { display: flex; flex-direction: column; gap: 2px; font-family: var(--mono); font-size: 10px; color: #cbd5e1; }
+    .col-tokens b { color: #f8fafc; }
+    .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+    .seg button { font: inherit; font-size: 11px; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 5px; padding: 5px 8px; cursor: pointer; }
+    .seg button.active { background: var(--surface); color: var(--text); }
+    .row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .btn { font: inherit; font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border2); background: var(--surface2); color: var(--text); cursor: pointer; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { filter: brightness(1.08); }
+    #copied { color: var(--ok); font-size: 11px; }
+    pre#out { margin: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; font-family: var(--mono); font-size: 10.5px; line-height: 1.55; max-height: 240px; overflow: auto; white-space: pre; }
+    .empty { padding: 18px 12px; text-align: center; color: var(--muted); }
+    footer { padding: 7px 12px; border-top: 1px solid var(--border); background: var(--surface); color: var(--faint); font-size: 10.5px; display: flex; justify-content: space-between; gap: 8px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <b>RootToken</b>
+    <span class="sub" id="page-title"></span>
+    <button class="icon-btn" id="rescan" type="button" title="Rescan this page" aria-label="Rescan this page">↻</button>
+  </header>
+  <div class="status" id="status">Scanning this page…</div>
+  <ul class="warnings" id="warnings" hidden></ul>
+  <main id="main" hidden>
+    <div class="stats">
+      <div class="stat"><b id="s-tokens">0</b><span>tokens</span></div>
+      <div class="stat hot"><b id="s-collisions">0</b><span>collisions</span></div>
+      <div class="stat"><b id="s-scopes">0</b><span>scopes</span></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="active" data-tab="tokens" id="tab-tokens">Tokens</button>
+      <button type="button" data-tab="collisions" id="tab-collisions">Collisions <span class="badge" id="cbadge">0</span></button>
+      <button type="button" data-tab="export" id="tab-export">Export</button>
+    </div>
+    <section id="pane-tokens">
+      <input id="filter" type="search" placeholder="Filter tokens…" autocomplete="off" spellcheck="false">
+      <div id="tokens"></div>
+    </section>
+    <section id="pane-collisions" hidden>
+      <div id="collisions"></div>
+    </section>
+    <section id="pane-export" hidden>
+      <div class="seg" role="group" aria-label="Export format">
+        <button type="button" data-fmt="css" class="active">CSS vars</button>
+        <button type="button" data-fmt="tailwind">Tailwind @theme</button>
+        <button type="button" data-fmt="json">Design Tokens JSON</button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="copy" type="button">Copy</button>
+        <button class="btn" id="download" type="button">Download</button>
+        <span id="copied" aria-live="polite"></span>
+      </div>
+      <pre id="out" tabindex="0"></pre>
+    </section>
+  </main>
+  <footer><span>100% local · nothing leaves this popup</span><a href="https://superlaja50.github.io/roottoken/" target="_blank" rel="noopener">roottoken</a></footer>
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

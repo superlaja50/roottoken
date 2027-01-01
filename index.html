@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RootToken — CSS Variable &amp; Role Extractor (free, 100% local)</title>
+  <meta name="description" content="Extract :root CSS variables with their original names, theme scopes and text/background/border roles. Spot role collisions where one hex is doing three jobs. Export CSS Variables, Tailwind v4 @theme or W3C Design Tokens JSON. Free, $0, runs entirely in your browser.">
+  <link rel="canonical" href="https://superlaja50.github.io/roottoken/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RootToken — CSS Variable &amp; Role Extractor">
+  <meta property="og:description" content="Flat hex extractors lose your variable names and roles. RootToken keeps --color-brand, scopes and role collisions intact. Free, local, no upload.">
+  <meta property="og:url" content="https://superlaja50.github.io/roottoken/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#060a12">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#tool">Skip to the demo</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="RootToken home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        RootToken <small>free · local</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tool">Demo</a>
+        <a href="#bookmarklet">Bookmarklet</a>
+        <a href="#extension" class="opt">Extension</a>
+        <a href="#pricing" class="opt">Pricing</a>
+        <a href="https://github.com/superlaja50/roottoken" rel="noopener" target="_blank">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">$0 · runs 100% in your browser</p>
+        <h1 id="hero-title">Your CSS variables, <em>with their names and roles intact.</em></h1>
+        <p class="lede">
+          Most token extractors read <code>getComputedStyle</code> and hand back a flat wall of hex codes.
+          RootToken reads your real <code>:root</code> rules — keeping <code>--color-brand</code>, theme scopes,
+          and telling you when one <code>#3b82f6</code> is quietly doing triple duty as
+          <strong>accent</strong>, <strong>border</strong> and <strong>text</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#tool">Try the live demo</a>
+          <a class="btn" href="#bookmarklet">Get the bookmarklet</a>
+        </div>
+        <ul class="hero-facts">
+          <li>No upload</li>
+          <li>No account</li>
+          <li>No tracking</li>
+          <li>Open source</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-head">
+          <span class="art-dot"></span><span class="art-dot"></span><span class="art-dot"></span>
+          <span class="art-title">theme.css — extracted</span>
+        </div>
+        <pre class="art-code"><span class="c">/* names + scopes preserved */</span>
+<span class="k">:root</span> {
+  <span class="p">--color-brand</span>:  <span class="v">#3b82f6</span>;  <span class="c">/* accent */</span>
+  <span class="p"><span class="hl">--border-focus</span></span>: <span class="v"><span class="hl">#3b82f6</span></span>;  <span class="c">/* border */</span>
+  <span class="p"><span class="hl">--text-link</span></span>:    <span class="v"><span class="hl">#3b82f6</span></span>;  <span class="c">/* text   */</span>
+  <span class="p">--space-4</span>:       <span class="v">1rem</span>;
+}
+<span class="k">[data-theme="dark"]</span> { <span class="p">--color-brand</span>: <span class="v">#60a5fa</span>; }</pre>
+        <div class="art-collision">
+          <div class="art-collision-head">
+            <span class="swatch" style="background:#3b82f6"></span>
+            #3b82f6
+            <span class="role-chip text">text</span>
+            <span class="role-chip border">border</span>
+            <span class="role-chip accent">accent</span>
+          </div>
+          <div class="art-tags">
+            <span><b>role collision</b></span>
+            <span>--color-brand</span>
+            <span>--border-focus</span>
+            <span>--text-link</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOL ============ -->
+    <section id="tool" class="wrap section" aria-labelledby="tool-title">
+      <div class="section-head">
+        <p class="section-kicker">Live demo</p>
+        <h2 id="tool-title">Paste CSS, pick a sample, or scan this page — nothing leaves your browser.</h2>
+        <p>Three sample design systems are built in. Each one deliberately reuses a hex across roles so you can see the Role Collision Map in action.</p>
+      </div>
+
+      <div class="workspace">
+        <!-- INPUT -->
+        <div class="panel input-panel">
+          <div class="tabs" role="tablist" aria-label="Input mode">
+            <button class="tab is-active" id="wtab-extract" type="button" role="tab" aria-selected="true" aria-controls="wpane-extract" data-wtab="extract">Extract</button>
+            <button class="tab" id="wtab-compare" type="button" role="tab" aria-selected="false" aria-controls="wpane-compare" data-wtab="compare">Compare (diff)</button>
+          </div>
+
+          <div class="pane" id="wpane-extract" role="tabpanel" aria-labelledby="wtab-extract">
+            <div class="preset-row" id="preset-row">
+              <span class="label">Sample systems:</span>
+              <button class="chip is-active" type="button" id="preset-saas" data-preset="saas">SaaS Dashboard</button>
+              <button class="chip" type="button" id="preset-editorial" data-preset="editorial">Editorial Blog</button>
+              <button class="chip" type="button" id="preset-ecommerce" data-preset="ecommerce">E-commerce</button>
+            </div>
+            <label class="sr-only" for="css-input">CSS to extract</label>
+            <textarea id="css-input" spellcheck="false" autocomplete="off" placeholder="/* Paste CSS from any site — :root { --color-brand: #3b82f6; } */"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-extract" type="button">Extract tokens</button>
+              <button class="btn" id="btn-scan-page" type="button">Scan this page live</button>
+              <button class="btn btn-ghost" id="btn-clear" type="button">Clear</button>
+            </div>
+            <p class="hint" id="scan-note" aria-live="polite">Tip: replace the sample with CSS from your own project, or scan this page to see the tokens behind this site.</p>
+          </div>
+
+          <div class="pane" id="wpane-compare" role="tabpanel" aria-labelledby="wtab-compare" hidden>
+            <p class="label" style="margin:0 0 10px;color:var(--color-text-muted);font-size:var(--font-size-sm)">Paste two snapshots of the same stylesheet (for example before and after a redesign) to see which tokens were added, changed or removed.</p>
+            <div class="compare-grid">
+              <div>
+                <label class="field-label" for="diff-before">Before</label>
+                <textarea id="diff-before" spellcheck="false" autocomplete="off" placeholder=":root { --color-brand: #3b82f6; --space-4: 1rem; }"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="diff-after">After</label>
+                <textarea id="diff-after" spellcheck="false" autocomplete="off" placeholder=":root { --color-brand: #2563eb; --space-5: 1.25rem; }"></textarea>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-diff" type="button">Compare snapshots</button>
+              <button class="btn btn-ghost" id="btn-diff-clear" type="button">Clear both</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="panel result-panel">
+          <div id="result-extract">
+            <div class="result-head">
+              <div class="stats" aria-live="polite">
+                <div class="stat"><b id="stat-tokens">0</b><span>tokens</span></div>
+                <div class="stat hot"><b id="stat-collisions">0</b><span>role collisions</span></div>
+                <div class="stat"><b id="stat-scopes">0</b><span>scopes</span></div>
+              </div>
+              <ul class="warnings" id="warnings" hidden></ul>
+              <div class="tabs" role="tablist" aria-label="Result views">
+                <button class="tab is-active" id="rtab-tokens" type="button" role="tab" aria-selected="true" aria-controls="rpane-tokens" data-rtab="tokens">Tokens</button>
+                <button class="tab" id="rtab-collisions" type="button" role="tab" aria-selected="false" aria-controls="rpane-collisions" data-rtab="collisions">Role collisions <span class="badge" id="collision-badge">0</span></button>
+                <button class="tab" id="rtab-export" type="button" role="tab" aria-selected="false" aria-controls="rpane-export" data-rtab="export">Export</button>
+              </div>
+            </div>
+
+            <div class="pane" id="rpane-tokens" role="tabpanel" aria-labelledby="rtab-tokens">
+              <div class="filter-row">
+                <label class="sr-only" for="token-filter">Filter tokens</label>
+                <input type="search" id="token-filter" placeholder="Filter by name, value, role or scope…" autocomplete="off" spellcheck="false">
+                <span class="count-note" id="token-count"></span>
+              </div>
+              <div class="token-list" id="token-list"></div>
+            </div>
+
+            <div class="pane" id="rpane-collisions" role="tabpanel" aria-labelledby="rtab-collisions" hidden>
+              <div class="collision-list" id="collision-list"></div>
+            </div>
+
+            <div class="pane" id="rpane-export" role="tabpanel" aria-labelledby="rtab-export" hidden>
+              <div class="export-head">
+                <div class="seg" role="group" aria-label="Export format">
+                  <button type="button" id="export-css" class="is-active" data-export="css" aria-pressed="true">CSS Variables</button>
+                  <button type="button" id="export-tailwind" data-export="tailwind" aria-pressed="false">Tailwind v4 @theme</button>
+                  <button type="button" id="export-json" data-export="json" aria-pressed="false">W3C Design Tokens JSON</button>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-top:0;margin-bottom:12px">
+                <button class="btn btn-primary btn-sm" id="btn-copy-export" type="button">Copy</button>
+                <button class="btn btn-sm" id="btn-download-export" type="button">Download</button>
+                <span class="hint ok" id="copy-status" aria-live="polite" style="margin:0"></span>
+              </div>
+              <pre class="export-pre" id="export-output" tabindex="0" aria-label="Export output"></pre>
+            </div>
+          </div>
+
+          <div id="result-diff" hidden>
+            <div class="result-head">
+              <div class="stats">
+                <div class="stat"><b id="diff-added-count">0</b><span>added</span></div>
+                <div class="stat"><b id="diff-removed-count">0</b><span>removed</span></div>
+                <div class="stat hot"><b id="diff-changed-count">0</b><span>changed</span></div>
+                <div class="stat"><b id="diff-unchanged-count">0</b><span>unchanged</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="empty-state" id="diff-empty">
+                <strong>Nothing compared yet</strong>
+                Paste a Before and an After stylesheet on the left, then press “Compare snapshots”.
+              </div>
+              <div class="diff-list" id="diff-list" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="wrap section" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="section-kicker">Why another extractor</p>
+        <h2 id="why-title">Flat hex lists lose the part that matters: intent.</h2>
+      </div>
+      <div class="faq">
+        <div class="card">
+          <h3>Names &amp; scopes stay</h3>
+          <p><code>--color-brand</code> is exported as <code>--color-brand</code> — not <code>color-17</code>. Tokens from <code>[data-theme="dark"]</code> and <code>@media (prefers-color-scheme: dark)</code> stay in their own scope instead of overwriting the light theme.</p>
+        </div>
+        <div class="card">
+          <h3>Role Collision Map</h3>
+          <p>RootToken infers whether each color token is used as text, background, border, accent, icon or status — from its name <em>and</em> from real <code>color: var(--…)</code> declarations. When one hex spans several roles, it is flagged.</p>
+        </div>
+        <div class="card">
+          <h3>Exports that match how you work</h3>
+          <p>Copy or download CSS Custom Properties, a Tailwind CSS v4 <code>@theme</code> block (names mapped into Tailwind namespaces), or W3C Design Tokens (DTCG) JSON with roles and scopes kept in <code>$extensions</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKMARKLET ============ -->
+    <section id="bookmarklet" class="wrap section" aria-labelledby="bm-title">
+      <div class="section-head">
+        <p class="section-kicker">Bookmarklet · free</p>
+        <h2 id="bm-title">Drag this to your bookmarks bar. Click it on any site.</h2>
+        <p>No extension store, no install, no account. The whole extractor — parser, role map and exporters — lives inside the bookmarklet and runs locally in the page you are on.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <a class="bookmarklet-cta" id="bookmarklet-link" href="#" draggable="true" title="Drag me to your bookmarks bar">Drag to bookmarks: RootToken</a>
+          <ol class="steps">
+            <li>Drag the button above onto your browser’s bookmarks bar (or bookmark this page and paste the code under “Copy the code” as its URL).</li>
+            <li>Open any website and click the <strong>RootToken</strong> bookmark.</li>
+            <li>A panel opens over the page with its <code>:root</code> tokens, role collisions and one-click copy for CSS variables, Tailwind v4 <code>@theme</code> and JSON.</li>
+          </ol>
+          <p class="meta-line" id="bookmarklet-meta">Loading bookmarklet…</p>
+
+          <details>
+            <summary>Strict CSP site blocked the bookmarklet? Copy the code for DevTools</summary>
+            <div class="details-body">
+              <p class="hint" style="margin-top:0">Some sites block <code>javascript:</code> bookmarks with a Content-Security-Policy. On those, open DevTools → Console, paste the code below and press Enter. It runs the exact same extractor locally.</p>
+              <label class="sr-only" for="bookmarklet-code">Bookmarklet source code</label>
+              <textarea id="bookmarklet-code" spellcheck="false" readonly></textarea>
+              <div class="btn-row">
+                <button class="btn btn-sm" id="btn-copy-bookmarklet-code" type="button">Copy bookmarklet code</button>
+                <span class="hint ok" id="bookmarklet-copy-status" aria-live="polite" style="margin:0"></span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>What the overlay does</h3>
+          <ul class="perm-list">
+            <li><code>reads</code> same-origin stylesheets and computed <code>:root</code> custom properties of the page you clicked it on</li>
+            <li><code>shows</code> token count, scope count, role collisions and the token list with original names</li>
+            <li><code>copies</code> CSS Variables, Tailwind v4 <code>@theme</code> or Design Tokens JSON to your clipboard</li>
+            <li><code>never</code> sends anything over the network — no fetch, no beacon, no analytics</li>
+          </ul>
+          <h3 style="margin-top:18px">Cross-origin stylesheets</h3>
+          <p>Browsers block reading CSS served from another domain (CORS). RootToken skips those sheets, tells you how many were skipped, and falls back to the computed custom properties the browser already resolved — so you still get your tokens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXTENSION ============ -->
+    <section id="extension" class="wrap section" aria-labelledby="ext-title">
+      <div class="section-head">
+        <p class="section-kicker">Chrome MV3 extension · free package</p>
+        <h2 id="ext-title">Same extractor as a one-click toolbar popup.</h2>
+        <p>Manifest V3 with the smallest permission set possible: <code>activeTab</code> + <code>scripting</code>. No host permissions, no remote code, no background service worker, no network calls.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Download &amp; load unpacked</h3>
+          <div class="btn-row" style="margin-top:0;margin-bottom:12px">
+            <a class="btn btn-primary" id="extension-download" href="dist/roottoken-mv3.zip" download>Download roottoken-mv3.zip</a>
+            <a class="btn" href="https://github.com/superlaja50/roottoken/tree/main/extension" target="_blank" rel="noopener">Browse source on GitHub</a>
+          </div>
+          <ol class="steps">
+            <li>Unzip <code>roottoken-mv3.zip</code> into a folder.</li>
+            <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+            <li>Click <strong>Load unpacked</strong> and select the unzipped folder (the one with <code>manifest.json</code>).</li>
+            <li>Pin <strong>RootToken</strong> and click it on any page — the popup scans the active tab and offers the same three exports.</li>
+          </ol>
+          <p class="meta-line" id="extension-meta">roottoken-mv3.zip · 9 files · manifest v3 · permissions: activeTab, scripting · no host permissions</p>
+        </div>
+        <div class="card">
+          <h3>Permissions, in full</h3>
+          <ul class="perm-list">
+            <li><code>activeTab</code> — read the page you clicked the toolbar icon on, only at that moment</li>
+            <li><code>scripting</code> — inject the bundled parser into that tab to read its stylesheets</li>
+          </ul>
+          <p>Nothing else. The extension has no background worker and makes no network requests. The ZIP you download is built from the <code>extension/</code> folder in the repository, so you can read every line before loading it.</p>
+          <p><strong>Chrome Web Store:</strong> not published yet. Publishing needs a one-time $5 developer registration, so for now the signed-free route is “Load unpacked” above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="wrap section" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <p class="section-kicker">Pricing</p>
+        <h2 id="pricing-title">Free today. A one-time Pro tier later — no subscription, ever.</h2>
+        <p>No checkout is wired up yet, and we are not pretending otherwise. Everything on this page works right now for $0.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>RootToken Free</h3>
+          <div class="price-line"><b>$0</b><span>forever · no account</span></div>
+          <ul class="price-features">
+            <li>Web demo: paste CSS, 3 sample systems, live page scan</li>
+            <li>Role Collision Map + token classification</li>
+            <li>Export CSS Variables, Tailwind v4 <code>@theme</code>, DTCG JSON</li>
+            <li>Two-snapshot diff</li>
+            <li>Bookmarklet + MV3 extension package</li>
+            <li>100% local, no upload, no tracking</li>
+          </ul>
+          <a class="btn" href="#tool">Use it now</a>
+          <p class="soon-note">No sign-up. Nothing to cancel.</p>
+        </div>
+        <div class="price-card featured">
+          <h3>RootToken Pro <span class="badge">planned</span></h3>
+          <div class="price-line"><b>$12</b><span>one-time · no subscription</span></div>
+          <ul class="price-features">
+            <li>Unlimited local history of past scans</li>
+            <li>Multi-page / multi-theme comparison beyond two snapshots</li>
+            <li>Team export bundle (design-tokens package + report)</li>
+            <li>Priority support by email</li>
+          </ul>
+          <button class="btn" id="pro-cta" type="button" disabled>Coming soon — $12 one-time</button>
+          <p class="soon-note">Not for sale yet — there is no checkout link on purpose. Free users keep every feature listed on the left.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY / FAQ ============ -->
+    <section class="wrap section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="section-kicker">Privacy &amp; limits</p>
+        <h2 id="faq-title">What RootToken can and cannot see.</h2>
+      </div>
+      <div class="faq">
+        <div class="card">
+          <h3>Zero network calls</h3>
+          <p>The demo, the bookmarklet and the extension never upload your CSS. There is no server, no API key and no analytics. Open DevTools → Network and check.</p>
+        </div>
+        <div class="card">
+          <h3>CORS is a browser rule</h3>
+          <p>Stylesheets hosted on another domain cannot be read by page scripts. RootToken reports how many were blocked and fills the gap with computed custom properties.</p>
+        </div>
+        <div class="card">
+          <h3>Role inference is a heuristic</h3>
+          <p>Roles come from token names and from real <code>var(--…)</code> usages in readable CSS. A token named <code>--mystery</code> used nowhere stays “unassigned” — visible, not hidden.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>RootToken</strong> — the CSS variable &amp; role extractor that keeps your names. Free, local, open source.</p>
+        <p>Built by <a href="https://github.com/superlaja50" target="_blank" rel="noopener">@superlaja50</a>. No cookies, no analytics, no uploads.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#tool">Demo</a>
+        <a href="#bookmarklet">Bookmarklet</a>
+        <a href="#extension">MV3 extension</a>
+        <a href="https://github.com/superlaja50/roottoken" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/collect.js"></script>
+  <script src="assets/presets.js"></script>
+  <script src="assets/bookmarklet-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
