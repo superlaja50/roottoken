@@ -437,7 +437,7 @@
     {
       "name": "local: CORS warning listed",
       "ok": true,
-      "detail": "1 stylesheet(s) could not be read because of cross-origin (CORS) restrictions — they were skipped (http://127.0.0.1:3322"
+      "detail": "1 stylesheet(s) could not be read because of cross-origin (CORS) restrictions — they were skipped (http://127.0.0.1:4855"
     },
     {
       "name": "local: compare pane visible",
@@ -540,12 +540,12 @@
       "detail": "(200, 31339)"
     },
     {
-      "name": "local: pricing honest (no checkout link)",
+      "name": "local: Pro CTA links to the live Payhip listing",
       "ok": true,
-      "detail": ""
+      "detail": "('https://payhip.com/b/dL1xN', 'Buy Pro — $12 one-time')"
     },
     {
-      "name": "local: no fake payhip/checkout anchors",
+      "name": "local: only the Pro CTA points to Payhip (no fake checkout anchors)",
       "ok": true,
       "detail": ""
     },
@@ -662,7 +662,7 @@
     {
       "name": "local: overlay keeps original names (#7c3aed group)",
       "ok": true,
-      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:33223"
+      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:48555"
     },
     {
       "name": "local: overlay token rows rendered",
@@ -672,7 +672,7 @@
     {
       "name": "local: overlay reports CORS-blocked sheet",
       "ok": true,
-      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:33223/cross.css). Computed styles were used a"
+      "detail": "RootToken\nAcme Analytics — RootToken bookmarklet tes\n×\n19\nTOKENS\n3\nROLE COLLISIONS\n2\nSCOPES\n1 stylesheet(s) blocked by CORS were skipped (http://127.0.0.1:48555/cross.css). Computed styles were used a"
     },
     {
       "name": "local: overlay Copy CSS vars → clipboard",
@@ -707,7 +707,7 @@
     {
       "name": "local: overlay has no external requests",
       "ok": true,
-      "detail": "['http://127.0.0.1:33223/cross.css']"
+      "detail": "['http://127.0.0.1:48555/cross.css']"
     },
     {
       "name": "local: target page console errors 0",
@@ -1175,12 +1175,12 @@
       "detail": "(200, 31339)"
     },
     {
-      "name": "live: pricing honest (no checkout link)",
+      "name": "live: Pro CTA links to the live Payhip listing",
       "ok": true,
-      "detail": ""
+      "detail": "('https://payhip.com/b/dL1xN', 'Buy Pro — $12 one-time')"
     },
     {
-      "name": "live: no fake payhip/checkout anchors",
+      "name": "live: only the Pro CTA points to Payhip (no fake checkout anchors)",
       "ok": true,
       "detail": ""
     },
@@ -1347,7 +1347,7 @@
     {
       "name": "evidence: desktop-live.png saved",
       "ok": true,
-      "detail": "701911"
+      "detail": "713385"
     },
     {
       "name": "live: bookmarklet overlay opens on the live site itself",
