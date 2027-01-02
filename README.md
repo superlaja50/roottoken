@@ -61,7 +61,7 @@ Chrome Web Store listing is not published yet (requires a one-time $5 developer 
 ## Pricing
 
 - **Free** — everything above, $0, no account.
-- **Pro (planned, not on sale)** — $12 one-time, no subscription: local scan history, multi-snapshot comparison, team export bundle, priority email support. There is intentionally no checkout link until the product exists.
+- **Pro ($12 one-time, no subscription)** — a separate offline HTML file sold on Payhip: https://payhip.com/b/dL1xN — unlimited local scan history, multi-snapshot comparison (2, 3, 4+ columns), a one-click team export bundle (DTCG JSON, CSS variables, Tailwind v4 `@theme`, CSV + audit report), workspace export/import, priority email support. The Pro pack's own source is not in this repository; the free core here (MIT) is inlined into the Pro file.
 
 ## License
 

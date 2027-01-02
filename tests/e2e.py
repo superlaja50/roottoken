@@ -384,8 +384,9 @@ def demo_suite(browser, base, label, local=True, cross_url=None, shot_dir=None):
     ext_resp = page.request.get(urllib.parse.urljoin(base, ext_href))
     check(f"{label}: extension zip served 200 + PK zip", ext_resp.status == 200 and ext_resp.body()[:2] == b"PK" and len(ext_resp.body()) > 20000,
           (ext_resp.status, len(ext_resp.body())))
-    check(f"{label}: pricing honest (no checkout link)", page.locator("#pro-cta").is_disabled() and "Coming soon" in txt(page, "#pro-cta") and "$12" in txt(page, "#pro-cta"))
-    check(f"{label}: no fake payhip/checkout anchors", page.locator('a[href*="payhip"], a[href*="gumroad"], a[href*="stripe"], a[href*="lemonsqueezy"]').count() == 0)
+    pro_cta = page.locator("#pro-cta")
+    check(f"{label}: Pro CTA links to the live Payhip listing", pro_cta.get_attribute("href") == "https://payhip.com/b/dL1xN" and pro_cta.get_attribute("data-price") == "12" and "$12" in txt(page, "#pro-cta") and pro_cta.is_enabled(), (pro_cta.get_attribute("href"), txt(page, "#pro-cta")))
+    check(f"{label}: only the Pro CTA points to Payhip (no fake checkout anchors)", page.locator('a[href*="payhip"]').count() == 1 and page.locator('a[href*="gumroad"], a[href*="stripe"], a[href*="lemonsqueezy"]').count() == 0)
 
     # ---- console / requests ----
     check(f"{label}: console errors 0", len(errors) == 0, errors[:3])
